@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png" />
 <link rel="shortcut icon" href="favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="favicon.png" />
-<meta name="description" content="Portfolio of Pragun Anand Jha — Dashboard Development & Data Compilation Intern at Manav Rachna University's IQAC Department. Projects across AI automation, machine learning, computer vision, and dashboard architecture." />
+<meta name="description" content="Portfolio of Pragun Anand Jha — Dashboard Development & Data Compilation Intern at Manav Rachna University's IQAC Department. Projects across AI automation, machine learning, computer vision, manuscript preservation, and digital knowledge discovery." />
 <meta name="author" content="Pragun Anand Jha" />
 <meta name="robots" content="index, follow" />
  
@@ -22,7 +22,7 @@
   "worksFor": { "@type": "Organization", "name": "Quality Assurance & Accreditation (IQAC) Department, Manav Rachna University" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "Manav Rachna University" },
   "sameAs": ["https://github.com/pragunanand14"],
-  "knowsAbout": ["Artificial Intelligence","Machine Learning","Computer Vision","Desktop Automation","Dashboard Architecture","Data Analytics"]
+  "knowsAbout": ["Artificial Intelligence","Machine Learning","Computer Vision","Desktop Automation","Dashboard Architecture","Data Analytics","Manuscript Preservation","Indic OCR","Digital Heritage"]
 }
 </script>
  
@@ -323,6 +323,14 @@
   .shard-card h3{ font-family:'Fraunces',serif; font-size:1.15rem; font-weight:500; color:var(--star); }
   .shard-card p{ color:var(--star-dim); font-size:0.87rem; line-height:1.65; }
   .p-tags{ display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:auto; }
+  .project-live-link{
+    display:inline-flex; align-items:center; gap:0.25rem; font-size:0.76rem;
+    color:var(--gold); border:1px solid var(--gold); padding:0.28rem 0.7rem;
+    text-decoration:none; transition:background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .project-live-link:hover{ color:var(--void); background:var(--gold); border-color:var(--gold); }
+  .case-link{ color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(231,184,116,.45); }
+  .case-link:hover{ border-bottom-color:var(--gold); }
  
   /* Gesture Sandbox Card */
   .gesture-sandbox-card{
@@ -455,111 +463,6 @@
   #termInput{
     flex:1; background:none; border:none; color:#fff; outline:none; font-family:'JetBrains Mono',monospace;
     font-size:0.82rem;
-  }
-
-  /* Five-scroll chaos Easter egg */
-  #easter-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 10001;
-    pointer-events: none;
-    opacity: 1;
-    will-change: opacity;
-    transition: opacity 420ms ease;
-  }
-
-  #easter-text {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    z-index: 10002;
-    width: max-content;
-    max-width: 96vw;
-    pointer-events: none;
-    transform: translate(-50%, -50%) rotate(-9deg) scale(.18) skew(-7deg);
-    transform-origin: center;
-    font-family: Impact, Haettenschweiler, 'Arial Black', sans-serif;
-    font-style: italic;
-    font-weight: 1000;
-    font-size: clamp(2.6rem, 13.5vw, 12rem);
-    line-height: .82;
-    letter-spacing: -.085em;
-    text-align: center;
-    text-transform: uppercase;
-    white-space: nowrap;
-    color: #fff36b;
-    background: linear-gradient(180deg, #fffed0 0%, #fff13b 20%, #ff9b16 49%, #ff3c36 73%, #e51b89 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 2px #19091e;
-    text-shadow: 6px 6px 0 #ff2e83, 12px 12px 0 #5c35db, 0 0 28px rgba(255,255,255,.95);
-    filter: drop-shadow(0 0 16px rgba(255,255,255,.9));
-    opacity: 0;
-    transition: transform 460ms cubic-bezier(.13, 1.55, .35, 1), opacity 220ms ease;
-    isolation: isolate;
-  }
-
-  #easter-text::before,
-  #easter-text::after {
-    content: attr(data-text);
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 3px currentColor;
-    opacity: 0;
-  }
-
-  #easter-text::before {
-    color: #ff2d83;
-    transform: translate(10px, 8px);
-  }
-
-  #easter-text::after {
-    color: #6847ff;
-    transform: translate(-7px, -5px);
-  }
-
-  #easter-text.shout {
-    opacity: 1;
-    transform: translate(-50%, -50%) rotate(-7deg) scale(1) skew(-4deg);
-    animation: babyMania 280ms steps(2, end) infinite alternate;
-  }
-
-  #easter-text.shout::before {
-    opacity: .95;
-    animation: babyGlitchA 190ms steps(2, end) infinite;
-  }
-
-  #easter-text.shout::after {
-    opacity: .9;
-    animation: babyGlitchB 240ms steps(2, end) infinite reverse;
-  }
-
-  @keyframes babyMania {
-    0% { transform: translate(-50%, -50%) rotate(-8deg) scale(1) skew(-5deg); }
-    100% { transform: translate(-50%, -50%) rotate(-3deg) scale(1.075) skew(4deg); }
-  }
-
-  @keyframes babyGlitchA {
-    0% { clip-path: inset(0 0 72% 0); transform: translate(12px, 7px); }
-    100% { clip-path: inset(48% 0 8% 0); transform: translate(5px, 11px); }
-  }
-
-  @keyframes babyGlitchB {
-    0% { clip-path: inset(62% 0 0 0); transform: translate(-9px, -6px); }
-    100% { clip-path: inset(8% 0 65% 0); transform: translate(-4px, -11px); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #easter-text.shout,
-    #easter-text.shout::before,
-    #easter-text.shout::after { animation: none !important; }
-    #easter-canvas, #easter-text { transition-duration: 1ms !important; }
   }
 
   @media(max-width:900px){
@@ -843,9 +746,6 @@
   <div id="boot-text">charting a course through the archive</div>
 </div>
  
-<canvas id="easter-canvas"></canvas>
-<div id="easter-text" data-text="YEAH BABY!!!" aria-hidden="true">YEAH BABY!!!</div>
-
 <canvas id="starfield"></canvas>
 <div class="nebula"></div>
 <div class="vignette"></div>
@@ -934,7 +834,7 @@
   </header>
  
   <div class="stat-strip">
-    <div class="stat-cell shard-in"><div class="n"><em data-count="11">0</em></div><div class="l">Projects built</div></div>
+    <div class="stat-cell shard-in"><div class="n"><em data-count="12">0</em></div><div class="l">Projects built</div></div>
     <div class="stat-cell shard-in"><div class="n"><em data-count="3">0</em></div><div class="l">Roles & internships</div></div>
     <div class="stat-cell shard-in"><div class="n"><em data-count="5">0</em></div><div class="l">Technical domains</div></div>
     <div class="stat-cell shard-in"><div class="n"><em>2026</em></div><div class="l">MR Impact 6.0 intern</div></div>
@@ -1015,7 +915,7 @@
   <section id="projects">
     <div class="sec-head shard-in">
       <div class="sec-title">Projects & initiatives</div>
-      <div class="sec-sub">Eleven builds across AI, computer vision, mobile, and dashboard work.</div>
+      <div class="sec-sub">Twelve builds across AI, computer vision, digital heritage, mobile, and dashboard work.</div>
     </div>
  
     <div class="spotlight shard shard-in">
@@ -1032,7 +932,7 @@
     </div>
  
     <div class="filter-bar shard-in">
-      <button class="filter-btn active" data-filter="all">All · 11</button>
+      <button class="filter-btn active" data-filter="all">All · 12</button>
       <button class="filter-btn" data-filter="ai">AI / ML</button>
       <button class="filter-btn" data-filter="apps">Applications</button>
       <button class="filter-btn" data-filter="vision">Computer Vision</button>
@@ -1728,6 +1628,7 @@
   /* ===== Projects Data & Case Studies ===== */
   const projects = [
     { id:'igris', cat:'ai apps', title:'IGRIS', desc:'JARVIS-style AI assistant capable of running desktop operations and document edits via natural speech.', tags:['AI / Python','Automation'] },
+    { id:'bharatlipi', cat:'ai apps vision', title:'BharatLipi', desc:'AI-powered manuscript preservation and knowledge-discovery platform designed to restore historical pages, extract text, support translation, and make archival knowledge searchable.', tags:['Manuscript AI','OCR / HTR','Indic Languages','Digital Heritage'], url:'https://pragunanand14.github.io/BharatLipi' },
     { id:'dropout', cat:'ai', title:'Dropout Prediction System', desc:'Predictive modeling platform evaluating student metrics to flag potential academic dropouts early.', tags:['ML / Data','EdTech'] },
     { id:'triage', cat:'ai', title:'AI Email Triage', desc:'Hackathon system that categorizes incoming emails, extracts action items, and ranks priorities.', tags:['AI / NLP','Productivity'] },
     { id:'anonymous', cat:'ai design', title:'Anonymous AI Support', desc:'Support platform for natural-language advisory conversations with guaranteed anonymity.', tags:['Conversational AI','Privacy'] },
@@ -1741,6 +1642,20 @@
   ];
  
   const caseStudies = {
+    bharatlipi: {
+      title:"BharatLipi — Manuscript Preservation & Discovery",
+      roleLabel:"Project scope",
+      techLabel:"Proposed technology stack",
+      url:"https://pragunanand14.github.io/BharatLipi",
+      problem:"Historical manuscripts can be fragile, difficult to read, and hard to search across different scripts and languages. Damage, handwriting variation, spelling differences, and limited digitized text all make preservation and discovery challenging.",
+      idea:"BharatLipi is an AI-assisted manuscript preservation and knowledge-discovery platform. It connects digitization and restoration with script identification, OCR / handwritten text recognition, translation, metadata, and searchable archival access.",
+      how:"The proposed workflow starts with a scanned or uploaded manuscript image. Image preprocessing improves legibility through denoising, deskewing, dewarping, and contrast adjustment. A script-identification stage routes the page to text extraction using OCR / HTR. Extracted text is then cleaned and structured, translated into accessible languages, indexed for keyword search, and stored alongside the original image, restored image, translations, and cultural metadata.",
+      role:"Bringing the preservation, restoration, text-extraction, language-access, and discovery stages together into one coherent project workflow.",
+      tech:"Python and OpenCV for image processing, with TensorFlow / PyTorch as model frameworks. The project architecture identifies U-Net / DnCNN for restoration, CNN + Transformer approaches for script identification, TrOCR / Tesseract for OCR, and IndicTrans / MarianMT / mBART as translation options. These are proposed technology choices, not a claim that every model is deployed in the live site.",
+      challenge:"The core challenges are degraded manuscript images, diverse scripts and handwriting styles, complex ligatures, low-resource language data, historical spelling variation, and the need to verify extracted text rather than silently modernize or invent it.",
+      solution:"A modular pipeline keeps each stage separate and preserves the source material. Original scans, enhanced images, recognized text, translations, and metadata remain connected so users can move from a search result back to the digitized manuscript record.",
+      outcome:"A unified digital-preservation and discovery blueprint that turns manuscript images into more accessible, structured, and searchable knowledge while keeping the archival source in view."
+    },
     igris: { title:"IGRIS — AI Desktop Assistant", problem:"Desktop users manually navigate directories and perform mechanical file edits. Existing voice assistants handle only generic search or timers, not native OS actions.", idea:"An operating-system layer companion that interprets natural language instructions into direct computer tasks and file edits.", how:"Speech or text is parsed into an action layer, converted into targeted system tool calls that interact with the local file system and document streams.", role:"Sole developer — architected the Python execution environment, tool-calling logic, and local file I/O.", tech:"Python, OS automation libraries, Gemini API exploration, local document parsers.", challenge:"Ensuring stability without version lock-in, and avoiding unintended destructive file changes.", solution:"Sandbox validation routines run before any document edit or file move executes on the host machine.", outcome:"A functional prototype demonstrating natural-language document editing and directory management." },
     dropout: { title:"Dropout Prediction System", problem:"Universities often notice dropouts only after intervention is no longer possible.", idea:"A predictive engine analyzing academic and attendance patterns to assign an early risk score.", how:"Historical student records are feature-scaled and correlated, then passed into a trained supervised classifier.", role:"ML developer — handled preprocessing, exploratory analysis, and model evaluation.", tech:"Python, scikit-learn, pandas, NumPy, data visualization.", challenge:"Class imbalance — non-dropout records heavily outnumbered at-risk records.", solution:"Balanced sampling and prioritizing precision/recall over raw accuracy.", outcome:"Predictive models flagging at-risk trajectories ahead of semester milestones." },
     triage: { title:"AI Email Triage System", problem:"High-volume inboxes bury urgent action items.", idea:"An automated triage agent classifying emails by urgency, department, and actionability.", how:"Zero-shot NLP classification extracts action items and summarizes intent.", role:"Hackathon developer — built the triage pipeline and summary generation.", tech:"Python, NLP classification models, API integrations.", challenge:"Summarizing unstructured threads with multiple reply chains.", solution:"Stripped quoted signatures, focusing prompt tokens on fresh replies only.", outcome:"Measurable reduction in message processing time during hackathon evaluation." },
@@ -1759,7 +1674,10 @@
     <div class="shard-card shard shard-in" data-category="${p.cat}" data-cursor="View" onclick="openModal('${p.id}')">
       <h3>${p.title}</h3>
       <p>${p.desc}</p>
-      <div class="p-tags">${p.tags.map(t=>`<span class="p-tag">${t}</span>`).join('')}</div>
+      <div class="p-tags">
+        ${p.tags.map(t=>`<span class="p-tag">${t}</span>`).join('')}
+        ${p.url ? `<a class="project-live-link" href="${p.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Visit website ↗</a>` : ''}
+      </div>
     </div>
   `).join('');
  
@@ -1777,11 +1695,12 @@
       <div class="case-section"><h4>The problem</h4><p>${d.problem}</p></div>
       <div class="case-section"><h4>The idea</h4><p>${d.idea}</p></div>
       <div class="case-section"><h4>How it works</h4><p>${d.how}</p></div>
-      <div class="case-section"><h4>My role</h4><p>${d.role}</p></div>
-      <div class="case-section"><h4>Technologies</h4><p>${d.tech}</p></div>
+      <div class="case-section"><h4>${d.roleLabel || "My role"}</h4><p>${d.role}</p></div>
+      <div class="case-section"><h4>${d.techLabel || "Technologies"}</h4><p>${d.tech}</p></div>
       <div class="case-section"><h4>Challenge</h4><p>${d.challenge}</p></div>
       <div class="case-section"><h4>Solution</h4><p>${d.solution}</p></div>
       <div class="case-section"><h4>Outcome</h4><p>${d.outcome}</p></div>
+      ${d.url ? `<div class="case-section"><h4>Project website</h4><p><a class="case-link" href="${d.url}" target="_blank" rel="noopener noreferrer">Open BharatLipi ↗</a></p></div>` : ''}
     `;
     document.getElementById('modalOverlay').classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -1855,243 +1774,7 @@
   }, { threshold: 0.5 });
   counters.forEach(el => countIo.observe(el));
 
-  /* ===== Easter Egg: 14 deliberate scroll gestures ===== */
-  (function initScrollStressEgg() {
-    const eCanvas = document.getElementById('easter-canvas');
-    const eText = document.getElementById('easter-text');
-    const eCtx = eCanvas && eCanvas.getContext('2d');
-    if (!eCanvas || !eText || !eCtx) return;
 
-    let width = 0;
-    let height = 0;
-    let pixelRatio = 1;
-
-    function resizeEgg() {
-      width = window.innerWidth || document.documentElement.clientWidth || 1;
-      height = window.innerHeight || document.documentElement.clientHeight || 1;
-      // Keep the full-screen effect inexpensive on high-DPI displays.
-      pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
-      eCanvas.width = Math.max(1, Math.round(width * pixelRatio));
-      eCanvas.height = Math.max(1, Math.round(height * pixelRatio));
-      eCtx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    }
-
-    resizeEgg();
-    window.addEventListener('resize', resizeEgg, { passive: true });
-
-    const REQUIRED_SCROLLS = 14;
-    const COUNT_WINDOW_MS = 30000;
-    const GESTURE_IDLE_MS = 420;
-    const MIN_GESTURE_DELTA_PX = 60;
-    const TRIGGER_COOLDOWN_MS = 15000;
-
-    let scrollCount = 0;
-    let countWindowStartedAt = 0;
-    let resetCountTimer = null;
-    let wheelIdleTimer = null;
-    let wheelGestureActive = false;
-    let wheelGestureDistance = 0;
-    let touchStartY = null;
-    let cooldownUntil = 0;
-    let isTriggered = false;
-    let activeFrame = 0;
-    let hideTimer = null;
-    let cleanupTimer = null;
-
-    function resetScrollCount() {
-      scrollCount = 0;
-      countWindowStartedAt = 0;
-      if (resetCountTimer) clearTimeout(resetCountTimer);
-      resetCountTimer = null;
-    }
-
-    function countOneScroll() {
-      const now = performance.now();
-      if (isTriggered || now < cooldownUntil) return;
-
-      if (!countWindowStartedAt || now - countWindowStartedAt > COUNT_WINDOW_MS) {
-        scrollCount = 0;
-        countWindowStartedAt = now;
-      }
-
-      scrollCount += 1;
-      if (resetCountTimer) clearTimeout(resetCountTimer);
-      resetCountTimer = setTimeout(resetScrollCount, COUNT_WINDOW_MS);
-
-      if (scrollCount >= REQUIRED_SCROLLS) {
-        resetScrollCount();
-        launchWhiteSplash();
-      }
-    }
-
-    function finishWheelGesture() {
-      if (wheelIdleTimer) clearTimeout(wheelIdleTimer);
-      wheelIdleTimer = null;
-      if (!wheelGestureActive) return;
-
-      const distance = wheelGestureDistance;
-      wheelGestureActive = false;
-      wheelGestureDistance = 0;
-
-      // A continuous wheel/trackpad stream counts once, after it goes idle.
-      if (distance >= MIN_GESTURE_DELTA_PX) countOneScroll();
-    }
-
-    function handleWheel(event) {
-      // Do not block native scrolling or mistake pinch-to-zoom for a scroll.
-      if (isTriggered || performance.now() < cooldownUntil || event.ctrlKey) return;
-
-      const rawDeltaY = Number(event.deltaY);
-      if (!Number.isFinite(rawDeltaY) || rawDeltaY === 0) return;
-
-      const rawDeltaX = Number(event.deltaX) || 0;
-      if (Math.abs(rawDeltaX) > Math.abs(rawDeltaY) * 1.25) return;
-
-      const deltaPixels = event.deltaMode === 1
-        ? rawDeltaY * 16
-        : event.deltaMode === 2
-          ? rawDeltaY * Math.max(1, height)
-          : rawDeltaY;
-
-      if (Math.abs(deltaPixels) < 1) return;
-
-      if (!wheelGestureActive) {
-        wheelGestureActive = true;
-        wheelGestureDistance = 0;
-      }
-      wheelGestureDistance += Math.abs(deltaPixels);
-
-      if (wheelIdleTimer) clearTimeout(wheelIdleTimer);
-      wheelIdleTimer = setTimeout(finishWheelGesture, GESTURE_IDLE_MS);
-    }
-
-    // Desktop mouse wheels and trackpads: one count per completed scroll burst.
-    document.addEventListener('wheel', handleWheel, { passive: true, capture: true });
-
-    // Mobile touch: count one intentional vertical swipe when the finger lifts.
-    document.addEventListener('touchstart', (event) => {
-      if (isTriggered || performance.now() < cooldownUntil || !event.touches || event.touches.length !== 1) return;
-      touchStartY = event.touches[0].clientY;
-    }, { passive: true, capture: true });
-
-    document.addEventListener('touchend', (event) => {
-      if (touchStartY === null) return;
-      const endY = event.changedTouches && event.changedTouches[0]
-        ? event.changedTouches[0].clientY
-        : touchStartY;
-      const distance = Math.abs(endY - touchStartY);
-      touchStartY = null;
-      if (distance >= 70) countOneScroll();
-    }, { passive: true, capture: true });
-
-    document.addEventListener('touchcancel', () => {
-      touchStartY = null;
-    }, { passive: true, capture: true });
-
-    function launchWhiteSplash() {
-      if (isTriggered) return;
-      isTriggered = true;
-      if (activeFrame) cancelAnimationFrame(activeFrame);
-      if (hideTimer) clearTimeout(hideTimer);
-      if (cleanupTimer) clearTimeout(cleanupTimer);
-      cooldownUntil = performance.now() + TRIGGER_COOLDOWN_MS;
-      if (wheelIdleTimer) clearTimeout(wheelIdleTimer);
-      wheelIdleTimer = null;
-      wheelGestureActive = false;
-      wheelGestureDistance = 0;
-      touchStartY = null;
-
-      eCanvas.style.opacity = '1';
-      eText.style.opacity = '0';
-      eText.classList.remove('shout');
-      eCtx.clearRect(0, 0, width, height);
-
-      const particles = [];
-      const originX = width * 0.5;
-      const originY = height * 0.84;
-      const particleCount = Math.min(150, Math.max(88, Math.round(width / 12)));
-
-      for (let i = 0; i < particleCount; i++) {
-        const isBigBlob = i < 24;
-        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.15;
-        const speed = isBigBlob ? 9 + Math.random() * 17 : 13 + Math.random() * 25;
-        const radius = isBigBlob ? 9 + Math.random() * 19 : 2 + Math.random() * 7;
-        particles.push({
-          x: originX + (Math.random() - 0.5) * (isBigBlob ? 150 : 90),
-          y: originY + (Math.random() - 0.5) * 34,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          radius,
-          maxRadius: radius * (isBigBlob ? 1.9 : 1.35),
-          gravity: 0.28 + Math.random() * 0.42
-        });
-      }
-
-      let frame = 0;
-      const frameLimit = 68;
-
-      function animateSplash() {
-        frame += 1;
-        eCtx.clearRect(0, 0, width, height);
-
-        const wash = Math.min(0.94, Math.max(0, (frame - 7) * 0.035));
-        if (wash > 0) {
-          eCtx.fillStyle = `rgba(255,255,255,${wash})`;
-          eCtx.fillRect(0, 0, width, height);
-        }
-
-        eCtx.fillStyle = '#fff';
-        eCtx.strokeStyle = 'rgba(255,255,255,.9)';
-        particles.forEach((particle) => {
-          particle.x += particle.vx;
-          particle.y += particle.vy;
-          particle.vy += particle.gravity;
-          particle.vx *= 0.992;
-          particle.radius = Math.min(particle.maxRadius, particle.radius + 0.42);
-
-          if (particle.radius > 10) {
-            eCtx.lineWidth = Math.max(1, particle.radius * 0.16);
-            eCtx.beginPath();
-            eCtx.moveTo(particle.x, particle.y);
-            eCtx.lineTo(particle.x - particle.vx * 0.65, particle.y - particle.vy * 0.65);
-            eCtx.stroke();
-          }
-
-          eCtx.beginPath();
-          eCtx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-          eCtx.fill();
-        });
-
-        if (frame === 23) {
-          eText.classList.add('shout');
-          eText.style.opacity = '1';
-          if (typeof playChime === 'function') playChime(659.25);
-        }
-
-        if (frame < frameLimit) {
-          activeFrame = requestAnimationFrame(animateSplash);
-        } else {
-          activeFrame = 0;
-          hideTimer = setTimeout(() => {
-            eCanvas.style.opacity = '0';
-            eText.style.opacity = '0';
-            eText.classList.remove('shout');
-            cleanupTimer = setTimeout(() => {
-              eCtx.clearRect(0, 0, width, height);
-              eCanvas.style.opacity = '1';
-              eText.style.removeProperty('opacity');
-              isTriggered = false;
-              wheelGestureActive = false;
-              wheelGestureDistance = 0;
-              touchStartY = null;
-            }, 460);
-          }, 1250);
-        }
-      }
-
-      activeFrame = requestAnimationFrame(animateSplash);
-    }
-  })();
 </script>
 
 <script>
