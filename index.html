@@ -1855,7 +1855,7 @@
   }, { threshold: 0.5 });
   counters.forEach(el => countIo.observe(el));
 
-  /* ===== Easter Egg: five wheel inputs ===== */
+  /* ===== Easter Egg: 14 deliberate scroll gestures ===== */
   (function initScrollStressEgg() {
     const eCanvas = document.getElementById('easter-canvas');
     const eText = document.getElementById('easter-text');
@@ -1879,16 +1879,20 @@
     resizeEgg();
     window.addEventListener('resize', resizeEgg, { passive: true });
 
-    const REQUIRED_SCROLLS = 5;
-    const COUNT_WINDOW_MS = 8000;
-    const TOUCHPAD_IDLE_MS = 180;
-    const MIN_DISCRETE_INTERVAL_MS = 55;
+    const REQUIRED_SCROLLS = 14;
+    const COUNT_WINDOW_MS = 30000;
+    const GESTURE_IDLE_MS = 420;
+    const MIN_GESTURE_DELTA_PX = 60;
+    const TRIGGER_COOLDOWN_MS = 15000;
+
     let scrollCount = 0;
     let countWindowStartedAt = 0;
     let resetCountTimer = null;
-    let touchpadResetTimer = null;
-    let touchpadGestureActive = false;
-    let lastDiscreteWheelAt = 0;
+    let wheelIdleTimer = null;
+    let wheelGestureActive = false;
+    let wheelGestureDistance = 0;
+    let touchStartY = null;
+    let cooldownUntil = 0;
     let isTriggered = false;
     let activeFrame = 0;
     let hideTimer = null;
@@ -1902,8 +1906,8 @@
     }
 
     function countOneScroll() {
-      if (isTriggered) return;
       const now = performance.now();
+      if (isTriggered || now < cooldownUntil) return;
 
       if (!countWindowStartedAt || now - countWindowStartedAt > COUNT_WINDOW_MS) {
         scrollCount = 0;
@@ -1920,47 +1924,69 @@
       }
     }
 
+    function finishWheelGesture() {
+      if (wheelIdleTimer) clearTimeout(wheelIdleTimer);
+      wheelIdleTimer = null;
+      if (!wheelGestureActive) return;
+
+      const distance = wheelGestureDistance;
+      wheelGestureActive = false;
+      wheelGestureDistance = 0;
+
+      // A continuous wheel/trackpad stream counts once, after it goes idle.
+      if (distance >= MIN_GESTURE_DELTA_PX) countOneScroll();
+    }
+
     function handleWheel(event) {
-      // Never block native scrolling or treat browser pinch-to-zoom as a scroll.
-      if (isTriggered || event.ctrlKey) return;
+      // Do not block native scrolling or mistake pinch-to-zoom for a scroll.
+      if (isTriggered || performance.now() < cooldownUntil || event.ctrlKey) return;
 
       const rawDeltaY = Number(event.deltaY);
       if (!Number.isFinite(rawDeltaY) || rawDeltaY === 0) return;
+
+      const rawDeltaX = Number(event.deltaX) || 0;
+      if (Math.abs(rawDeltaX) > Math.abs(rawDeltaY) * 1.25) return;
 
       const deltaPixels = event.deltaMode === 1
         ? rawDeltaY * 16
         : event.deltaMode === 2
           ? rawDeltaY * Math.max(1, height)
           : rawDeltaY;
+
       if (Math.abs(deltaPixels) < 1) return;
 
-      // Traditional mouse wheels send a distinct, larger event for each notch.
-      // Smooth trackpads send a stream of tiny events; count that whole swipe once
-      // and re-arm only after a short idle pause.
-      const isDiscreteWheel = event.deltaMode !== 0 || Math.abs(deltaPixels) >= 45;
-      if (isDiscreteWheel) {
-        const now = performance.now();
-        if (now - lastDiscreteWheelAt >= MIN_DISCRETE_INTERVAL_MS) {
-          lastDiscreteWheelAt = now;
-          countOneScroll();
-        }
-        return;
+      if (!wheelGestureActive) {
+        wheelGestureActive = true;
+        wheelGestureDistance = 0;
       }
+      wheelGestureDistance += Math.abs(deltaPixels);
 
-      if (!touchpadGestureActive) {
-        touchpadGestureActive = true;
-        countOneScroll();
-      }
-      if (touchpadResetTimer) clearTimeout(touchpadResetTimer);
-      touchpadResetTimer = setTimeout(() => {
-        touchpadGestureActive = false;
-        touchpadResetTimer = null;
-      }, TOUCHPAD_IDLE_MS);
+      if (wheelIdleTimer) clearTimeout(wheelIdleTimer);
+      wheelIdleTimer = setTimeout(finishWheelGesture, GESTURE_IDLE_MS);
     }
 
-    // Capture phase makes the trigger reliable even when a nested element handles
-    // its own wheel behavior. The listener is passive so page scrolling stays native.
+    // Desktop mouse wheels and trackpads: one count per completed scroll burst.
     document.addEventListener('wheel', handleWheel, { passive: true, capture: true });
+
+    // Mobile touch: count one intentional vertical swipe when the finger lifts.
+    document.addEventListener('touchstart', (event) => {
+      if (isTriggered || performance.now() < cooldownUntil || !event.touches || event.touches.length !== 1) return;
+      touchStartY = event.touches[0].clientY;
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchend', (event) => {
+      if (touchStartY === null) return;
+      const endY = event.changedTouches && event.changedTouches[0]
+        ? event.changedTouches[0].clientY
+        : touchStartY;
+      const distance = Math.abs(endY - touchStartY);
+      touchStartY = null;
+      if (distance >= 70) countOneScroll();
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchcancel', () => {
+      touchStartY = null;
+    }, { passive: true, capture: true });
 
     function launchWhiteSplash() {
       if (isTriggered) return;
@@ -1968,8 +1994,12 @@
       if (activeFrame) cancelAnimationFrame(activeFrame);
       if (hideTimer) clearTimeout(hideTimer);
       if (cleanupTimer) clearTimeout(cleanupTimer);
-      if (touchpadResetTimer) clearTimeout(touchpadResetTimer);
-      touchpadGestureActive = false;
+      cooldownUntil = performance.now() + TRIGGER_COOLDOWN_MS;
+      if (wheelIdleTimer) clearTimeout(wheelIdleTimer);
+      wheelIdleTimer = null;
+      wheelGestureActive = false;
+      wheelGestureDistance = 0;
+      touchStartY = null;
 
       eCanvas.style.opacity = '1';
       eText.style.opacity = '0';
@@ -2051,7 +2081,9 @@
               eCanvas.style.opacity = '1';
               eText.style.removeProperty('opacity');
               isTriggered = false;
-              lastDiscreteWheelAt = 0;
+              wheelGestureActive = false;
+              wheelGestureDistance = 0;
+              touchStartY = null;
             }, 460);
           }, 1250);
         }
